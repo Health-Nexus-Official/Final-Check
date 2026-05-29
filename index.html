@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Nexus | Pakistan's Premier Healthcare Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexusNavy: '#0A2B4E',
+                        nexusLime: '#4CAF3D',
+                        nexusDarker: '#061a30',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        
+        /* Premium hero backdrop with custom overlay gradient */
+        .hero-bg-home {
+            background: linear-gradient(135deg, rgba(10, 43, 78, 0.72) 0%, rgba(22, 67, 115, 0.55) 100%), 
+                        url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* High-visibility typography styling */
+        .text-shadow-vibrant {
+            text-shadow: 0 4px 14px rgba(10, 43, 78, 0.85), 0 2px 5px rgba(10, 43, 78, 0.95);
+        }
+
+        /* Value Cards Zoom Overlay Layouts */
+        .value-card {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 320px;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-img-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1;
+        }
+        .card-overlay-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.65);
+            z-index: 2;
+            transition: background 0.4s ease;
+        }
+        .value-card:hover .card-img-layer { transform: scale(1.1); }
+        .value-card:hover .card-overlay-layer { background: rgba(255, 255, 255, 0.45); }
+        .card-content-layer {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden min-h-screen flex flex-col justify-between">
+
+    <nav class="sticky top-0 z-50 bg-white shadow-md border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <div class="flex items-center space-x-3 select-none">
+                    <div class="relative w-14 h-14 flex items-center justify-center">
+                        <img id="main-logo-img" src="logo.png" alt="Health Nexus Logo" class="h-20 w-auto object-contain z-10" onerror="handleLogoFallback()">
+                        <div id="logo-fallback" class="hidden absolute inset-0 flex items-center justify-center">
+                            <svg class="w-12 h-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="35" y="10" width="30" height="80" rx="8" fill="#0A2B4E"/>
+                                <rect x="10" y="35" width="80" height="30" rx="8" fill="#0A2B4E"/>
+                                <circle cx="50" cy="50" r="25" fill="#4CAF3D"/>
+                                <path d="M50 32C50 32 43 38 43 45C43 52 50 50 50 50C50 50 57 52 57 45C57 38 50 32 50 32Z" fill="white"/>
+                                <rect x="48" y="48" width="4" height="22" rx="2" fill="white"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-center text-left">
+                        <div class="flex items-center leading-none">
+                            <span class="text-2xl font-black text-nexusNavy">Health</span>
+                            <span class="text-2xl font-black text-nexusLime ml-1">Nexus</span>
+                        </div>
+                        <span class="text-[9px] font-bold text-slate-400 tracking-wider mt-1 block">EDUCATE . RESEARCH . CONNECT</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-nexusNavy font-bold border-b-2 border-nexusLime pb-1">Home</a>
+                    <a href="about.html" class="text-slate-600 hover:text-nexusNavy transition font-semibold pb-1">About Us</a>
+                    <a href="values.html" class="text-slate-600 hover:text-nexusNavy transition font-semibold pb-1">Core Values</a>
+                    <a href="collaborations.html" class="text-slate-600 hover:text-nexusNavy transition font-semibold pb-1">Collaborations</a>
+                    <a href="events.html" class="text-slate-600 hover:text-nexusNavy transition font-semibold pb-1">Events & Training</a>
+                    <a href="team.html" class="text-slate-600 hover:text-nexusNavy transition font-semibold pb-1">Our Team</a>
+                    <a href="contact.html" class="text-slate-600 hover:text-nexusNavy transition font-semibold pb-1">Contact</a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-nexusNavy focus:outline-none p-2 rounded-lg hover:bg-slate-100">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 py-4 px-6 shadow-xl space-y-3 z-50">
+            <a href="index.html" class="block w-full text-left text-base font-semibold text-nexusNavy py-1.5">Home</a>
+            <a href="about.html" class="block w-full text-left text-base font-semibold text-slate-600 hover:text-nexusNavy py-1.5">About Us</a>
+            <a href="values.html" class="block w-full text-left text-base font-semibold text-slate-600 hover:text-nexusNavy py-1.5">Core Values</a>
+            <a href="collaborations.html" class="block w-full text-left text-base font-semibold text-slate-600 hover:text-nexusNavy py-1.5">Collaborations</a>
+            <a href="events.html" class="block w-full text-left text-base font-semibold text-slate-600 hover:text-nexusNavy py-1.5">Events & Training</a>
+            <a href="team.html" class="block w-full text-left text-base font-semibold text-slate-600 hover:text-nexusNavy py-1.5">Our Team</a>
+            <a href="contact.html" class="block text-base font-semibold text-slate-600 hover:text-nexusNavy py-1.5">Contact</a>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        <header class="hero-bg-home py-44 text-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center space-y-6">
+                    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-shadow-vibrant">Health Nexus</h1>
+                    <p class="text-2xl md:text-3xl text-slate-100 max-w-4xl mx-auto font-semibold italic text-shadow-vibrant leading-relaxed">
+                        "Pakistan's Premier Platform for Healthcare Leadership and Innovation"
+                    </p>
+                    <div class="flex justify-center pt-6">
+                        <div class="bg-nexusLime text-nexusNavy font-black text-xl md:text-2xl px-10 py-4 rounded-full shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                            EDUCATE . RESEARCH . CONNECT
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        </header>
+
+        <section class="py-20 -mt-16 relative z-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    
+                    <div class="value-card rounded-2xl shadow-xl hover:shadow-2xl border-t-4 border-nexusLime p-8">
+                        <div class="card-img-layer" style="background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="card-overlay-layer"></div>
+                        <div class="card-content-layer">
+                            <div class="w-12 h-12 rounded-full bg-nexusLime/20 flex items-center justify-center text-nexusNavy mb-4 shadow-md mx-auto">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex-1 flex flex-col justify-center">
+                                <span class="text-nexusNavy font-black text-2xl tracking-wider mb-2">EDUCATE</span>
+                                <p class="text-slate-900 text-sm font-semibold leading-relaxed border-t border-slate-400/30 pt-3">
+                                    Empowering individuals through accessible knowledge, practical learning, and continuous growth in healthcare.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="value-card rounded-2xl shadow-xl hover:shadow-2xl border-t-4 border-nexusNavy p-8">
+                        <div class="card-img-layer" style="background-image: url('https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="card-overlay-layer"></div>
+                        <div class="card-content-layer">
+                            <div class="w-12 h-12 rounded-full bg-nexusNavy/20 flex items-center justify-center text-nexusNavy mb-4 shadow-md mx-auto">
+                                <i data-lucide="search" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex-1 flex flex-col justify-center">
+                                <span class="text-nexusNavy font-black text-2xl tracking-wider mb-2">RESEARCH</span>
+                                <p class="text-slate-900 text-sm font-semibold leading-relaxed border-t border-slate-400/30 pt-3">
+                                    Advancing innovation by encouraging scientific inquiry, evidence-based thinking, and meaningful discoveries.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="value-card rounded-2xl shadow-xl hover:shadow-2xl border-t-4 border-nexusLime p-8">
+                        <div class="card-img-layer" style="background-image: url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="card-overlay-layer"></div>
+                        <div class="card-content-layer">
+                            <div class="w-12 h-12 rounded-full bg-nexusLime/20 flex items-center justify-center text-nexusNavy mb-4 shadow-md mx-auto">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex-1 flex flex-col justify-center">
+                                <span class="text-nexusNavy font-black text-2xl tracking-wider mb-2">CONNECT</span>
+                                <p class="text-slate-900 text-sm font-semibold leading-relaxed border-t border-slate-400/30 pt-3">
+                                    Building a collaborative network that brings together students, professionals, and changemakers to create impact.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-white border-b border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/3">
+                        <div class="relative max-w-sm mx-auto">
+                            <div class="absolute -inset-4 bg-nexusLime rounded-2xl opacity-20 rotate-3"></div>
+                            <div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-square bg-slate-100 border-4 border-white z-10 flex items-center justify-center">
+                                <img id="founder-img-preview" src="hamid.jpg" alt="Hamid Ilyas" class="w-full h-full object-cover" onerror="handleFounderPreviewFallback()">
+                                <div id="founder-preview-fallback" class="hidden w-full h-full flex-col justify-end bg-gradient-to-t from-nexusNavy to-slate-800 p-6 text-center text-white">
+                                    <div class="mb-auto mt-6">
+                                        <i data-lucide="user" class="w-20 h-20 mx-auto text-nexusLime/40"></i>
+                                    </div>
+                                    <span class="font-bold text-lg block">Hamid Ilyas</span>
+                                    <span class="text-xs text-nexusLime">Founder & CEO, Health Nexus</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 space-y-6">
+                        <span class="text-nexusLime font-bold uppercase tracking-widest text-sm block">A Message from the Founder</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-nexusNavy">Welcome to Health Nexus</h2>
+                        
+                        <div class="text-lg text-slate-600 leading-relaxed space-y-4 relative">
+                            <span class="text-6xl text-nexusLime/20 absolute -top-8 -left-4 font-serif">“</span>
+                            <p>Health Nexus was built with the vision of connecting passionate individuals to create meaningful impact in healthcare.
+                            We believe that innovation, collaboration, and leadership can shape a healthier future for all.
+                            This platform is more than a community, it is a movement driven by knowledge, purpose, and action.
+                        </div>
+                        
+                        <div class="pt-2">
+                            <p class="font-bold text-xl text-nexusNavy">Hamid Ilyas</p>
+                            <p class="text-slate-500 text-sm">Founder & CEO, Health Nexus</p>
+                        </div>
+                        <a href="about.html#founder-message" class="inline-flex items-center gap-2 bg-nexusNavy text-white px-6 py-3 rounded-lg font-semibold hover:bg-nexusDarker transition duration-300">
+                            Read Full Message
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-nexusLime"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold text-nexusNavy mb-4">Be Part of the Future</h2>
+                <p class="text-slate-600 mb-12 max-w-lg mx-auto">Select your portal pathway to join as an active driver of our local and international network.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-white p-10 rounded-3xl shadow-lg border border-slate-200 hover:border-nexusLime transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-nexusLime/10 text-nexusLime flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="user-plus" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-nexusNavy mb-3">Join as Member</h3>
+                            <p class="text-sm text-slate-500 mb-8 leading-relaxed">
+                                Access opportunities in leadership, networking, research, events, skill development, and become part of a growing community committed to advancing health and creating impact.
+                            </p>
+                        </div>
+                        <a href="https://forms.gle/YTNopTVdHxEr4R6L6"
+target="_blank"
+class="w-full bg-nexusLime text-nexusNavy font-extrabold py-4 rounded-xl hover:bg-nexusLime/90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-md focus:outline-none flex items-center justify-center">
+    Apply for Membership
+</a>
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-10 rounded-3xl shadow-lg border border-slate-200 hover:border-nexusNavy transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-nexusNavy/10 text-nexusNavy flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="handshake" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-nexusNavy mb-3">Join as Collaborative Partner</h3>
+                            <p class="text-sm text-slate-550 mb-8 leading-relaxed">
+                                Partner with Health Nexus to expand outreach, drive meaningful initiatives, connect with emerging talent, and create lasting impact through strategic collaboration.
+                            </p>
+                        </div>
+                        <a href="collaborations.html" class="w-full bg-nexusNavy text-white font-extrabold py-4 rounded-xl hover:bg-nexusDarker hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-md text-center flex items-center justify-center focus:outline-none">
+                            Submit Partnership Proposal
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="relative z-30 bg-nexusNavy text-white py-16 border-t border-nexusDarker/40 pointer-events-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-10 pb-10 border-b border-slate-700/30">
+                
+                <div class="md:col-span-4 space-y-4 text-left">
+                    <div class="flex items-center space-x-3">
+                        <div class="relative w-12 h-12 flex items-center justify-center">
+                            <img id="footer-logo-img" src="logo.png" alt="Health Nexus" class="h-10 w-auto filter brightness-200" onerror="handleFooterLogoFallback()">
+                            <div id="footer-logo-fallback" class="hidden">
+                                <svg class="w-10 h-10 text-white fill-current" viewBox="0 0 100 100">
+                                    <rect x="35" y="10" width="30" height="80" rx="8" />
+                                    <rect x="10" y="35" width="80" height="30" rx="8" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-lg font-black block tracking-wider leading-none">
+                                <span class="text-white">Health</span>
+                                <span class="text-nexusLime">Nexus</span>
+                            </span>
+                            <span class="text-[10px] text-nexusLime block tracking-widest mt-1">EDUCATE . RESEARCH . CONNECT</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Pakistan's premier platform built with the vision of connecting passionate individuals to drive innovation, collaboration, leadership, and knowledge-based action for a healthier future.
+                    </p>
+                </div>
+
+                <div class="md:col-span-4 text-left">
+                    <h4 class="text-xs uppercase font-extrabold tracking-widest text-nexusLime mb-4">Ecosystem Directory</h4>
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+                        <a href="index.html" class="text-left text-slate-300 hover:text-white transition font-medium">Home Portal</a>
+                        <a href="about.html" class="text-left text-slate-300 hover:text-white transition font-medium">About Us</a>
+                        <a href="values.html" class="text-left text-slate-300 hover:text-white transition font-medium">Core Values</a>
+                        <a href="collaborations.html" class="text-left text-slate-300 hover:text-white transition font-medium">Partnerships</a>
+                        <a href="events.html" class="text-left text-slate-300 hover:text-white transition font-medium">Events & Training</a>
+                        <a href="team.html" class="text-left text-slate-300 hover:text-white transition font-medium">Our Team</a>
+                        <a href="contact.html" class="text-left text-slate-300 hover:text-white transition font-medium col-span-2">Contact Directory</a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-4 flex flex-col items-center md:items-end gap-4 relative z-40 pointer-events-auto">
+                    <div class="text-center md:text-right space-y-1">
+                        <span class="text-xs uppercase font-extrabold tracking-widest text-slate-400 block">Follow Our Journey</span>
+                        <p class="text-[10px] text-slate-300 italic">Updates, workshops, and event streams</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <button onclick="navigateToSocial('https://www.linkedin.com/company/health-nexus-org/')" class="cursor-pointer w-10 h-10 rounded-xl bg-nexusDarker hover:bg-nexusLime text-slate-300 hover:text-nexusNavy flex items-center justify-center transition-all duration-300 transform hover:-translate-y-1 shadow-md focus:outline-none" title="LinkedIn">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                        </button>
+                        <button onclick="navigateToSocial('https://www.instagram.com/healthnexusofficial?igsh=MTk1ZWhjZ2g1c3Mydw==')" class="cursor-pointer w-10 h-10 rounded-xl bg-nexusDarker hover:bg-nexusLime text-slate-300 hover:text-nexusNavy flex items-center justify-center transition-all duration-300 transform hover:-translate-y-1 shadow-md focus:outline-none" title="Instagram">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4.162 4.162 0 1 1 0-8.324A4.162 4.162 0 0 1 12 16zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 gap-4 border-t border-slate-700/20 pt-6">
+                <p>&copy; 2026 Health Nexus Organization. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="privacy.html" class="hover:text-nexusLime transition font-medium">Privacy Policy</a>
+                    <a href="terms.html" class="hover:text-nexusLime transition font-medium">Terms & Conditions</a>
+                    <a href="disclaimer.html" class="hover:text-nexusLime transition font-medium">Disclaimer Statement</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="reg-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-slate-100 transform scale-95 opacity-0 transition-all duration-300" id="reg-modal-container">
+            <div class="bg-nexusNavy p-6 text-white flex justify-between items-center">
+                <div>
+                    <h4 class="text-xl font-bold">Onboarding Request</h4>
+                    <p id="reg-modal-subtitle" class="text-xs text-nexusLime font-semibold mt-1">Health Nexus Member Hub</p>
+                </div>
+                <button onclick="closeRegistrationModal()" class="text-white/80 hover:text-white focus:outline-none">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="p-8">
+                <form id="reg-form" onsubmit="handleRegistrationSubmit(event)" class="space-y-4 text-left">
+                    <div class="space-y-1">
+                        <label class="block text-xs font-bold text-slate-500 uppercase">Full Name</label>
+                        <input type="text" required class="w-full border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-nexusNavy transition" placeholder="John Doe">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-xs font-bold text-slate-500 uppercase">Email Address</label>
+                        <input type="email" required class="w-full border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-nexusNavy transition" placeholder="john@example.com">
+                    </div>
+                    <button type="submit" class="w-full bg-nexusLime text-nexusNavy font-extrabold py-3.5 rounded-xl hover:opacity-95 shadow-md transition duration-300">Submit Application</button>
+                </form>
+                <div id="reg-success" class="hidden text-center py-8 space-y-4">
+                    <div class="w-16 h-16 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto">
+                        <i data-lucide="check-circle" class="w-10 h-10"></i>
+                    </div>
+                    <h5 class="text-xl font-bold text-nexusNavy">Submission Received!</h5>
+                    <p class="text-sm text-slate-500 max-w-sm mx-auto">Hamid Ilyas and the Health Nexus validation board will process your application shortly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Start Lucide
+        lucide.createIcons();
+
+        // Logo image error loading protection
+        function handleLogoFallback() {
+            document.getElementById('main-logo-img').style.display = 'none';
+            document.getElementById('logo-fallback').classList.remove('hidden');
+        }
+        function handleFooterLogoFallback() {
+            document.getElementById('footer-logo-img').style.display = 'none';
+            document.getElementById('footer-logo-fallback').classList.remove('hidden');
+        }
+        function handleFounderPreviewFallback() {
+            document.getElementById('founder-img-preview').style.display = 'none';
+            document.getElementById('founder-preview-fallback').classList.remove('hidden');
+        }
+
+        // Sandboxed external popups redirect utility
+        function navigateToSocial(url) {
+            const targetWindow = window.open(url, '_blank');
+            if (targetWindow) {
+                targetWindow.focus();
+            } else {
+                window.location.href = url;
+            }
+        }
+
+        // Onboarding Form Dialog Triggers
+        const regModal = document.getElementById('reg-modal');
+        const regContainer = document.getElementById('reg-modal-container');
+        const regForm = document.getElementById('reg-form');
+        const regSuccess = document.getElementById('reg-success');
+        const regSubtitle = document.getElementById('reg-modal-subtitle');
+
+        function openRegistrationModal(pipelineType) {
+            regModal.classList.remove('hidden');
+            setTimeout(() => {
+                regContainer.classList.remove('scale-95', 'opacity-0');
+                regContainer.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            regForm.classList.remove('hidden');
+            regSuccess.classList.add('hidden');
+            regSubtitle.innerText = pipelineType;
+        }
+
+        function closeRegistrationModal() {
+            regContainer.classList.remove('scale-100', 'opacity-100');
+            regContainer.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                regModal.classList.add('hidden');
+            }, 200);
+        }
+
+        function handleRegistrationSubmit(event) {
+            event.preventDefault();
+            regForm.classList.add('hidden');
+            regSuccess.classList.remove('hidden');
+        }
+
+        // Mobile responsive button menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
